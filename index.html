@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>モンゴル料理 青空 | 調布</title>
+    <style>
+        /* --- 基本設定 --- */
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0; padding: 0;
+            font-family: "Klee One", "YuMincho", "Hiragino Mincho ProN", serif;
+            color: #1a2a3a;
+            background-image: url('sky.jpg');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* --- ナビゲーション（ロゴ：黒文字+金縁） --- */
+        .top-nav {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(5px);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 40px; z-index: 1000; box-sizing: border-box;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        .nav-logo {
+            font-size: 2rem; font-weight: bold; color: #000000;
+            text-shadow: 1px 1px 0 #d4af37, -1px -1px 0 #d4af37, 1px -1px 0 #d4af37, -1px 1px 0 #d4af37;
+            letter-spacing: 0.2em;
+        }
+        .nav-links { display: flex; gap: 15px; }
+        .nav-links a { text-decoration: none; color: #1a2a3a; font-weight: bold; font-size: 0.85rem; }
+
+        /* --- 全体コンテナ --- */
+        .overlay { background-color: rgba(255, 255, 255, 0.2); min-height: 100vh; padding-top: 100px; padding-bottom: 60px; }
+        .content-container { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+        /* --- 自動スライダー --- */
+        .slider-container {
+            width: 100%; height: 450px; overflow: hidden; border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); margin-bottom: 60px;
+        }
+        .slider { display: flex; width: 200%; height: 100%; animation: slide-animation 10s infinite; }
+        .slider img { width: 50%; height: 100%; object-fit: cover; }
+        @keyframes slide-animation {
+            0%, 45% { transform: translateX(0); }
+            50%, 95% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        /* --- 店主の想い（左写真・右文字） --- */
+        .about-section {
+            background: rgba(255, 255, 255, 0.8); padding: 40px; border-radius: 20px;
+            display: flex; align-items: center; gap: 40px; margin-bottom: 60px;
+        }
+        .about-photo img { width: 220px; height: 220px; border-radius: 50%; border: 4px solid #d4af37; object-fit: cover; }
+        .about-text { flex: 1; }
+        .about-text h2 { margin-top: 0; border-bottom: 2px solid #d4af37; display: inline-block; }
+
+        /* --- イベント・メニュー共通 --- */
+        .event-info {
+            background: rgba(255, 245, 245, 0.9); padding: 25px; border-left: 10px solid #ff99cc;
+            border-radius: 15px; margin-bottom: 60px;
+        }
+        .menu-category {
+            text-align: center; font-size: 1.8rem; margin: 80px 0 30px; color: #fff;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5); border-bottom: 2px solid #fff;
+            display: block; width: fit-content; margin-left: auto; margin-right: auto;
+        }
+        .daily-special {
+            background: #fff9e6; border: 3px dashed #d4af37; padding: 20px;
+            border-radius: 20px; text-align: center; margin-bottom: 40px;
+        }
+        .menu-card {
+            background: #fff; padding: 15px; border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1); margin-bottom: 40px;
+        }
+        .menu-card img { width: 100%; border-radius: 10px; }
+
+        /* --- 店舗情報（アクセス） --- */
+        footer {
+            background: rgba(255, 255, 255, 0.95); padding: 50px 20px; border-radius: 20px; text-align: center;
+        }
+        .map-button {
+            display: inline-block; padding: 15px 30px; background: #1a2a3a; color: #fff;
+            text-decoration: none; border-radius: 50px; margin-top: 20px; transition: 0.3s;
+        }
+        .map-button:hover { background: #d4af37; }
+
+        /* スマホ対応 */
+        @media (max-width: 768px) {
+            .top-nav { flex-direction: column; padding: 10px; }
+            .about-section { flex-direction: column; text-align: center; }
+            .slider-container { height: 300px; }
+            .nav-links { font-size: 0.7rem; gap: 8px; margin-top: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <div class="nav-logo">青空</div>
+        <div class="nav-links">
+            <a href="#about">想い</a>
+            <a href="#events">イベント</a>
+            <a href="#lunch">ランチ</a>
+            <a href="#dinner">ディナー</a>
+            <a href="#drink">ドリンク</a>
+            <a href="#access">アクセス</a>
+        </div>
+    </nav>
+
+    <div class="overlay">
+        <div class="content-container">
+
+            <div class="slider-container">
+                <div class="slider">
+                    <img src="top1.jpg" alt="お店の外観">
+                    <img src="top2.jpg" alt="一押しメニュー">
+                </div>
+            </div>
+
+            <section id="about" class="about-section">
+                <div class="about-photo">
+                    <img src="owner.jpg" alt="店主近影">
+                </div>
+                <div class="about-text">
+                    <h2>店主よりご挨拶</h2>
+                    <p>モンゴルの大草原で育まれた家庭の味を日本の皆様へ。調布の地に根ざし、青空のように澄み渡る心で、本場の美味しさをお届けします。</p>
+                </div>
+            </section>
+
+            <section id="events" class="event-info">
+                <h2>News & Events</h2>
+                <ul>
+                    <li>毎週水曜日は<strong>レディースデイ！</strong>（デザートサービス）</li>
+                    <li>毎月29日は「肉の日」特別メニューをご提供！</li>
+                </ul>
+            </section>
+
+            <h2 id="lunch" class="menu-category">Lunch Menu</h2>
+            <div class="daily-special">
+                <h3>本日の日替わりランチ</h3>
+                <img src="daily.jpg" alt="日替わりメニュー">
+                <p>※限定食につき無くなり次第終了です</p>
+            </div>
+            <div class="menu-card"><img src="lunch1.jpg" alt="ランチ1"></div>
+
+            <h2 id="dinner" class="menu-category">Dinner Menu</h2>
+            <div class="menu-card"><img src="dinner1.jpg" alt="ディナー1"></div>
+	    <div class="menu-card"><img src="dinner2.jpg" alt="ディナー2"></div>
+
+            <h2 id="drink" class="menu-category">Drink Menu</h2>
+            <div class="menu-card"><img src="drink1.jpg" alt="ドリンク1"></div>
+
+            <footer id="access">
+                <h2 style="color:#d4af37">SHOP INFORMATION</h2>
+                <address style="font-style: normal;">
+                    <p><strong>モンゴル料理 青空</strong></p>
+                    <p>住所：東京都調布市小島町 1-34-9</p>
+                    <p>電話：042-452-8666</p>
+                    <p><strong>調布駅から徒歩約3〜5分</strong></p>
+                    <p>営業時間：11:30〜14:00 / 17:00〜23:00（月曜定休）</p>
+                    <a href="https://maps.google.com/?q=東京都調布市小島町1-34-9" target="_blank" class="map-button">Googleマップで見る</a>
+                </address>
+            </footer>
+
+        </div>
+    </div>
+
+</body>
+</html>
